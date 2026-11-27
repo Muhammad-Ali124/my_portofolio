@@ -1,0 +1,1283 @@
+/* PENGATURAN DASAR */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0c0c0c;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: #111;
+}
+
+.logo {
+    font-size: 25px;
+}
+
+.logo span,
+h2 span {
+    color: #e63946;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #e63946;
+}
+
+/* HOME */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 10%;
+    gap: 40px;
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.welcome {
+    color: #e63946;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #e63946;
+}
+
+.hero-text > p:not(.welcome) {
+    color: #aaa;
+    line-height: 1.8;
+}
+
+/* BUTTON */
+
+.hero-buttons {
+    margin-top: 30px;
+}
+
+.btn,
+.btn-outline {
+    display: inline-block;
+    padding: 13px 22px;
+    text-decoration: none;
+    margin: 5px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn {
+    background: #e63946;
+    color: white;
+}
+
+.btn:hover {
+    background: #b71c2c;
+}
+
+.btn-outline {
+    border: 1px solid #e63946;
+    color: white;
+}
+
+/* PROFILE IMAGE */
+
+.hero-image img {
+    width: 280px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid #e63946;
+}
+
+/* SECTION */
+
+.section {
+    padding: 90px 10%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.section p {
+    color: #aaa;
+    line-height: 1.8;
+}
+
+/* PHOTOGRAPHY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.04);
+}
+
+/* GAME */
+
+.game-card {
+    max-width: 650px;
+    margin: 35px auto;
+    background: #191919;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+}
+
+.game-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.game-info {
+    padding: 25px;
+}
+
+.game-info h3 {
+    margin-bottom: 15px;
+}
+
+.game-info span {
+    display: inline-block;
+    margin-top: 15px;
+    color: #e63946;
+}
+
+/* FOOTER */
+
+footer {
+    background: #111;
+    padding: 25px;
+    text-align: center;
+    color: #777;
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-image img {
+        width: 220px;
+        height: 260px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==================================
+   LIGHTBOX FOTO
+================================== */
+
+.gallery-item img {
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.05);
+    filter: brightness(0.8);
+}
+
+/* Latar belakang foto */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.95);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.3s;
+}
+
+/* Ketika dibuka */
+
+.lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Gambar besar */
+
+.lightbox img {
+    max-width: 85%;
+    max-height: 85vh;
+
+    object-fit: contain;
+
+    border-radius: 10px;
+}
+
+/* Tombol close */
+
+.lightbox-close {
+    position: absolute;
+
+    top: 25px;
+    right: 35px;
+
+    font-size: 45px;
+
+    background: none;
+    border: none;
+
+    color: white;
+
+    cursor: pointer;
+}
+
+.lightbox-close:hover {
+    color: #e63946;
+}
+/* ANIMASI SECTION */
+
+.section {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.game-button {
+    margin-top: 20px;
+    display: inline-block;
+}
+
+.game-card {
+    transition: 0.3s;
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(230, 57, 70, 0.15);
+}
+/* =================================
+   GAME DETAIL PAGE
+================================= */
+
+.game-hero {
+    min-height: 600px;
+    padding: 80px 10%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 50px;
+
+    background: linear-gradient(
+        120deg,
+        #151515,
+        #0c0c0c
+    );
+}
+
+.game-hero-content {
+    max-width: 600px;
+}
+
+.game-hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.game-hero h1 span {
+    color: #e63946;
+}
+
+.game-hero-content > p:not(.welcome) {
+    color: #aaa;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.game-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.game-tags span {
+    padding: 8px 15px;
+    background: #252525;
+    border: 1px solid #444;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.game-cover img {
+    width: 350px;
+    max-width: 100%;
+    border-radius: 15px;
+    border: 2px solid #e63946;
+}
+
+/* INFORMATION */
+
+.game-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.info-box {
+    padding: 25px 15px;
+    background: #191919;
+    border-radius: 10px;
+    border-bottom: 3px solid #e63946;
+    transition: 0.3s;
+}
+
+.info-box:hover {
+    transform: translateY(-7px);
+    background: #222;
+}
+
+.info-box h3 {
+    color: #e63946;
+    margin-bottom: 15px;
+}
+
+.info-box p {
+    font-size: 14px;
+}
+
+/* STORY */
+
+.game-story {
+    background: #141414;
+}
+
+.game-story p {
+    max-width: 750px;
+    margin: auto;
+}
+
+/* GAME GALLERY */
+
+.game-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.game-screenshot img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: 0.4s;
+}
+
+.game-screenshot img:hover {
+    transform: scale(1.04);
+    filter: brightness(0.8);
+}
+
+/* DOWNLOAD */
+
+.game-download {
+    background: #141414;
+}
+
+.game-download p {
+    margin-bottom: 25px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .game-hero {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .game-hero h1 {
+        font-size: 32px;
+    }
+
+    .game-tags {
+        justify-content: center;
+    }
+
+    .game-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .game-gallery {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* =====================================
+   ABOUT ME SECTION
+===================================== */
+
+.about-section {
+    padding: 100px 10%;
+    background: #111;
+}
+
+.about-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.about-title h2 {
+    font-size: 38px;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+/* FOTO ABOUT */
+
+.about-image {
+    position: relative;
+}
+
+.about-image img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+
+    border-radius: 12px;
+
+    border: 2px solid #e63946;
+
+    box-shadow: 0 0 30px rgba(230, 57, 70, 0.12);
+}
+
+/* TEXT ABOUT */
+
+.about-content h3 {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.about-content h3 span {
+    color: #e63946;
+}
+
+.about-content > p {
+    color: #aaa;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* BIODATA */
+
+.biodata {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+
+    margin-top: 30px;
+}
+
+.biodata-item {
+    padding: 15px;
+    background: #1c1c1c;
+
+    border-left: 3px solid #e63946;
+
+    border-radius: 5px;
+}
+
+.biodata-item span {
+    color: #e63946;
+    font-size: 13px;
+}
+
+.biodata-item p {
+    color: white;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   SKILLS SECTION
+===================================== */
+
+.skills-section {
+    background: #0c0c0c;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+
+    margin-top: 40px;
+}
+
+.skill-card {
+    padding: 30px 20px;
+
+    background: #191919;
+
+    border-radius: 10px;
+
+    border: 1px solid #252525;
+
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+
+    border-color: #e63946;
+
+    box-shadow: 0 10px 25px rgba(230, 57, 70, 0.08);
+}
+
+.skill-icon {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.skill-card h3 {
+    margin-bottom: 15px;
+}
+
+.skill-card p {
+    font-size: 14px;
+    color: #aaa;
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   JOURNEY SECTION
+===================================== */
+
+.journey-section {
+    background: #111;
+}
+
+.journey-card {
+    max-width: 750px;
+
+    margin: 50px auto 0;
+
+    text-align: left;
+
+    position: relative;
+}
+
+.journey-item {
+    display: flex;
+    gap: 25px;
+
+    margin-bottom: 40px;
+}
+
+.journey-dot {
+    min-width: 15px;
+    height: 15px;
+
+    margin-top: 5px;
+
+    background: #e63946;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 15px rgba(230, 57, 70, 0.5);
+}
+
+.journey-content {
+    background: #191919;
+
+    padding: 25px;
+
+    border-radius: 10px;
+
+    width: 100%;
+}
+
+.journey-content span {
+    color: #e63946;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+}
+
+.journey-content h3 {
+    margin: 12px 0;
+}
+
+.journey-content p {
+    color: #aaa;
+
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   RESPONSIVE ABOUT & SKILLS
+===================================== */
+
+@media (max-width: 900px) {
+
+    .about-container {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+    }
+
+    .about-image {
+        max-width: 350px;
+        margin: auto;
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .about-section {
+        padding: 70px 7%;
+    }
+
+    .about-content h3 {
+        font-size: 23px;
+    }
+
+    .biodata {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .journey-item {
+        gap: 15px;
+    }
+
+    .journey-content {
+        padding: 20px;
+    }
+
+}
+/* =================================
+   PHOTOGRAPHY FILTER
+================================= */
+
+.gallery-filter {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin: 35px 0;
+}
+
+.filter-btn {
+    padding: 10px 22px;
+
+    border: 1px solid #333;
+    border-radius: 25px;
+
+    background: #191919;
+    color: #ccc;
+
+    font-size: 14px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.filter-btn:hover {
+    border-color: #e63946;
+    color: white;
+}
+
+.filter-btn.active {
+    background: #e63946;
+    color: white;
+    border-color: #e63946;
+}
+
+/* ANIMASI GALERI */
+
+.gallery-item {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.gallery-item.hide {
+    display: none;
+}
+
+.gallery-item.show-filter {
+    animation: galleryAppear 0.4s ease;
+}
+
+@keyframes galleryAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+/* =================================
+   PHOTO UPLOAD PANEL
+================================= */
+
+.upload-panel {
+    max-width: 800px;
+
+    margin: 35px auto;
+    padding: 25px;
+
+    background: #191919;
+
+    border: 1px solid #333;
+    border-radius: 12px;
+
+    display: flex;
+    flex-wrap: wrap;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+}
+
+.upload-panel h3 {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.upload-panel input,
+.upload-panel select {
+    padding: 12px;
+
+    background: #222;
+    color: white;
+
+    border: 1px solid #444;
+    border-radius: 8px;
+
+    max-width: 100%;
+}
+
+.upload-panel button {
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+
+    .upload-panel {
+        flex-direction: column;
+    }
+
+    .upload-panel input,
+    .upload-panel select,
+    .upload-panel button {
+        width: 100%;
+    }
+
+}
+/* ======================================
+   DELETE PHOTO BUTTON
+====================================== */
+
+.gallery-item {
+    position: relative;
+}
+
+.delete-photo {
+    position: absolute;
+
+    top: 10px;
+    right: 10px;
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #e63946;
+    color: white;
+
+    font-size: 24px;
+
+    cursor: pointer;
+
+    z-index: 5;
+
+    opacity: 0;
+
+    transition: 0.3s;
+}
+
+.gallery-item:hover .delete-photo {
+    opacity: 1;
+}
+
+@media (max-width: 600px) {
+
+    .delete-photo {
+        opacity: 1;
+    }
+
+}
+/* =================================
+   CONTACT SECTION
+================================= */
+
+.contact-section {
+    padding: 100px 10%;
+
+    text-align: center;
+
+    background: #111;
+}
+
+.contact-description {
+    max-width: 650px;
+
+    margin: 25px auto 40px;
+
+    color: #aaa;
+
+    line-height: 1.8;
+}
+
+.contact-container {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+
+    max-width: 1100px;
+
+    margin: auto;
+}
+
+.contact-card {
+    display: block;
+
+    padding: 30px 20px;
+
+    background: #1a1a1a;
+
+    border: 1px solid #333;
+
+    border-radius: 12px;
+
+    text-decoration: none;
+
+    color: white;
+
+    transition: 0.3s;
+}
+
+.contact-card:hover {
+    transform: translateY(-8px);
+
+    border-color: #e63946;
+
+    box-shadow: 0 10px 25px rgba(230, 57, 70, 0.1);
+}
+
+.contact-icon {
+    font-size: 35px;
+
+    margin-bottom: 15px;
+}
+
+.contact-card h3 {
+    margin-bottom: 10px;
+}
+
+.contact-card p {
+    color: #aaa;
+
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .contact-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-section {
+        padding: 70px 7%;
+    }
+
+}
+/* FOOTER */
+
+.footer {
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: #080808;
+
+    border-top: 1px solid #222;
+}
+
+.footer h3 {
+    margin-bottom: 12px;
+}
+
+.footer h3 span {
+    color: #e63946;
+}
+
+.footer p {
+    color: #888;
+
+    margin: 10px 0;
+}
+
+.copyright {
+    font-size: 12px;
+}
+/* ==========================================
+   RESPONSIVE WEBSITE - LAPTOP, TABLET & HP
+========================================== */
+
+/* Mencegah elemen melebar keluar layar */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+    section {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .about-container {
+        grid-template-columns: 280px 1fr;
+        gap: 30px;
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #photography .gallery,
+    #photography .gallery-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==========================================
+   SMARTPHONE
+========================================== */
+
+@media (max-width: 600px) {
+
+    /* NAVBAR */
+
+    .nav-links {
+        display: flex;
+
+        flex-wrap: nowrap;
+
+        overflow-x: auto;
+
+        white-space: nowrap;
+
+        gap: 18px;
+
+        padding: 12px 5%;
+
+        scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+
+    /* SECTION */
+
+    section {
+        padding: 65px 6%;
+    }
+
+    h1 {
+        font-size: clamp(28px, 8vw, 42px);
+    }
+
+    h2 {
+        font-size: clamp(24px, 7vw, 34px);
+    }
+
+
+    /* ABOUT */
+
+    .about-container {
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+    }
+
+    .about-image {
+        width: 100%;
+        max-width: 300px;
+        margin: auto;
+    }
+
+    .about-image img {
+        height: 350px;
+    }
+
+    .about-content {
+        text-align: center;
+    }
+
+    .biodata {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* SKILLS */
+
+    .skills-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .skill-card {
+        padding: 25px;
+    }
+
+
+    /* PHOTOGRAPHY */
+
+    #photography .gallery,
+    #photography .gallery-container {
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+
+        width: 100%;
+    }
+
+    #photography .gallery-item {
+        width: 100%;
+        height: 240px;
+    }
+
+    .gallery-filter {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 9px 15px;
+        font-size: 12px;
+    }
+
+
+    /* UPLOAD FOTO */
+
+    .upload-panel {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .upload-panel input,
+    .upload-panel select,
+    .upload-panel button {
+        width: 100%;
+        max-width: 100%;
+    }
+
+
+    /* CONTACT */
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .contact-card {
+        padding: 25px;
+    }
+
+
+    /* FOOTER */
+
+    .footer {
+        padding: 30px 15px;
+    }
+
+}
+
+
+/* ==========================================
+   SMALL PHONE
+========================================== */
+
+@media (max-width: 380px) {
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .gallery-item {
+        height: 200px;
+    }
+
+    .filter-btn {
+        padding: 8px 12px;
+    }
+
+}
